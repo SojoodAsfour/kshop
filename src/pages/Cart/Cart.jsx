@@ -1,9 +1,6 @@
 import React from 'react'
 import useCart from '../../hooks/useCart';
-import { Typography } from '@mui/material';
 import { Box } from '@mui/system';
-import CustomButton from '../../components/ui/CustomButton';
-import { useNavigate } from 'react-router-dom';
 import { CircularProgress } from '@mui/material';
 import { Alert } from '@mui/material';
 import CartItem from '../../components/Cart/CartItem';
@@ -17,7 +14,6 @@ import PageContainer from '../../components/ui/PageContainer';
 import { useTranslation } from 'react-i18next';
 import CartHeader from '../../components/Cart/CartHeader';
 import CartActions from '../../components/Cart/CartActions';
-import CartPaymentInfo from '../../components/Cart/CartPaymentInfo';
 import EmptyCart from '../../components/Cart/EmptyCart';
 
 export default function Cart() {
@@ -37,15 +33,6 @@ export default function Cart() {
     const { data, isPending, isError } = useCart();
     const { data: products } = useProducts();
     const [openConfirm, setOpenConfirm] = useState(false);
-    const [selectedIds, setSelectedIds] = useState(null);
-    const navigate = useNavigate();
-
-    const itemIds = data?.items?.map((item) => item.productId) || [];
-    const selectedItems = selectedIds === null ? itemIds : selectedIds.filter((id) => itemIds.includes(id));
-    const selectedTotal = data?.items?.filter((item) => selectedItems.includes(item.productId)).reduce((total, item) => total + Number(item.totalPrice), 0) || 0;
-    const handleSelectAll = (checked) => {
-        setSelectedIds(checked ? itemIds : []);
-    }
 
     if (isPending) {
         return (
@@ -101,9 +88,7 @@ export default function Cart() {
                     }}>
                         <Box sx={{ minWidth: 0 }}>
 
-                            <CartActions count={data?.items?.length || 0}
-                                selectedCount={selectedItems.length}
-                                onSelectAll={handleSelectAll}
+                            <CartActions count={data?.items?.reduce((total, item) => total + item.count, 0) || 0}
                                 onClear={() => setOpenConfirm(true)}
                                 isClearing={isClearing}
                             />
@@ -113,11 +98,10 @@ export default function Cart() {
                                     image={products?.find((product) => product.id === item.productId)?.image}
                                 />
                             ))}
-                            <CartPaymentInfo />
                         </Box>
 
                         <Box sx={{ minWidth: 0 }}>
-                            <CartSummary total={selectedTotal} selectedCount={selectedItems.length} />
+                            <CartSummary total={data?.cartTotal || 0} />
                         </Box>
 
                     </Box>

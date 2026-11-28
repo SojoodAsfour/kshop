@@ -13,6 +13,7 @@ import Categories from './components/Categories/Categories';
 import ProtectedRouter from "./ProtectedRouter.jsx";
 import Cart from "./pages/Cart/Cart.jsx";
 import Checkout from "./pages/Checkout/Checkout.jsx";
+import Confirmation from './pages/Confirmation/Confirmation';
 
 const router = createBrowserRouter([
     {
@@ -37,7 +38,7 @@ const router = createBrowserRouter([
                     {
                         path: 'cart',
                         element: <Cart />
-                    }, 
+                    },
                     {
                         index: true,
                         element: <Home />
@@ -49,6 +50,10 @@ const router = createBrowserRouter([
                     {
                         path: "checkout",
                         element: <Checkout />
+                    },
+                    {
+                        path: 'confirmation',
+                        element: <Confirmation />
                     },
                 ]
             }

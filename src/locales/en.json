@@ -342,6 +342,8 @@
         "proceedToPayment": "Proceed to Payment",
         "placeOrder": "Place Order",
         "orderSuccess": "Your order has been placed successfully.",
-        "orderError": "Unable to complete your order. Please try again."
+        "orderError": "Unable to complete your order. Please try again.",
+        "orderConfirmed": "Order Confirmed",
+        "thankYou": "Thank You for Your Order!"
     }
 }

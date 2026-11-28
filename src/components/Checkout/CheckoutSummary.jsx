@@ -4,14 +4,15 @@ import CustomButton from '../ui/CustomButton';
 import { useTranslation } from 'react-i18next';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
+import { CircularProgress } from '@mui/material';
 
 export default function CheckoutSummary({ items, products, total, paymentMethod, onCheckout, isPending }) {
 
     const { t, i18n } = useTranslation();
 
     return (
-        <Paper sx={{ p: { xs: 1.5, sm: 2, md: 3 }, bgcolor: 'background.paper',
+        <Paper sx={{
+            p: { xs: 1.5, sm: 2, md: 3 }, bgcolor: 'background.paper',
             border: 1, borderColor: 'divider', borderRadius: 2, boxShadow: 1
         }}>
 
@@ -31,12 +32,14 @@ export default function CheckoutSummary({ items, products, total, paymentMethod,
                     const image = products?.find((product) => product.id === item.productId)?.image;
 
                     return (
-                        <Box key={item.productId} sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, md: 2 },
+                        <Box key={item.productId} sx={{
+                            display: 'flex', alignItems: 'center', gap: { xs: 1, md: 2 },
                             borderBottom: 1, borderColor: 'divider', pb: 2
                         }}>
 
                             {image &&
-                                <Box component='img' src={image} alt={item.productName} sx={{ width: { xs: 55, sm: 75, md: 90 }, height: { xs: 65, sm: 85, md: 100 },
+                                <Box component='img' src={image} alt={item.productName} sx={{
+                                    width: { xs: 55, sm: 75, md: 90 }, height: { xs: 65, sm: 85, md: 100 },
                                     objectFit: 'contain', bgcolor: 'background.soft', borderRadius: 1, flexShrink: 0
                                 }} />}
 
@@ -87,8 +90,12 @@ export default function CheckoutSummary({ items, products, total, paymentMethod,
                 mt: 3, borderRadius: 5, display: 'flex', alignItems: 'center', gap: 1,
                 fontSize: { xs: '0.75rem', md: '0.875rem' }
             }}>
-                {paymentMethod === 'Visa' ? t('checkout.proceedToPayment') : t('checkout.placeOrder')}
-                {i18n.dir() === 'rtl' ? <ArrowBackIcon sx={{ fontSize: 16 }} /> : <ArrowForwardIcon sx={{ fontSize: 16 }} />}
+                {isPending ? <CircularProgress size={22} color='inherit' /> : (
+                    <>
+                        {paymentMethod === 'Visa' ? t('checkout.proceedToPayment') : t('checkout.placeOrder')}
+                        {i18n.dir() === 'rtl' ? <ArrowBackIcon sx={{ fontSize: 16 }} /> : <ArrowForwardIcon sx={{ fontSize: 16 }} />}
+                    </>
+                )}
             </CustomButton>
 
 

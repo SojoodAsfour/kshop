@@ -8,9 +8,8 @@ import { Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 
-export default function CartSummary({ total, selectedCount, onCheckout }) {
+export default function CartSummary({ total }) {
     const { t, i18n } = useTranslation();
     const navigate = useNavigate();
 
@@ -36,23 +35,6 @@ export default function CartSummary({ total, selectedCount, onCheckout }) {
                         </Typography>
                     </Box>
 
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: { xs: 'flex-start', md: 'center' }, gap: 1 }}>
-                        <Typography variant='body2' color='text.secondary' sx={{ fontSize: { xs: '0.75rem', md: 'inherit' } }}>
-                            {t('cart.estimatedDelivery')}
-                        </Typography>
-                        <Typography variant='caption' color='text.secondary' sx={{ textAlign: 'end', maxWidth: { xs: '50%', md: 'none' } }}>
-                            {t('cart.calculatedAtCheckout')}
-                        </Typography>
-                    </Box>
-
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: { xs: 'flex-start', md: 'center' }, gap: 1 }}>
-                        <Typography variant='body2' color='text.secondary' sx={{ fontSize: { xs: '0.75rem', md: 'inherit' } }}>
-                            {t('cart.estimatedTax')}
-                        </Typography>
-                        <Typography variant='caption' color='text.secondary' sx={{ textAlign: 'end', maxWidth: { xs: '50%', md: 'none' } }}>
-                            {t('cart.calculatedAtCheckout')}
-                        </Typography>
-                    </Box>
 
                 </Box>
 
@@ -68,11 +50,7 @@ export default function CartSummary({ total, selectedCount, onCheckout }) {
                     </Typography>
                 </Box>
 
-                <Typography variant='caption' color='text.secondary'>
-                    {t('cart.totalNote')}
-                </Typography>
-
-                <CustomButton fullWidth variant='contained' disabled={selectedCount === 0} onClick={() => navigate('/checkout')} sx={{
+                <CustomButton fullWidth variant='contained' onClick={() => navigate('/checkout')} sx={{
                     mt: { xs: 2, md: 3 }, borderRadius: 5, display: 'flex', alignItems: 'center', gap: 1,
                     fontSize: { xs: '0.7rem', sm: '0.875rem' }, flexWrap: 'wrap'
                 }}>
@@ -85,16 +63,6 @@ export default function CartSummary({ total, selectedCount, onCheckout }) {
                 }}>
                     {t('cart.continueShopping')}
                 </Button>
-
-                <Divider sx={{ my: 2 }} />
-
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5 }}>
-                    <VerifiedUserOutlinedIcon sx={{ fontSize: 15, color: 'text.secondary' }} />
-
-                    <Typography variant='caption' color='text.secondary' sx={{ textAlign: 'center' }}>
-                        {t('cart.secureCheckout')}
-                    </Typography>
-                </Box>
 
             </Paper>
 

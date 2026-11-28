@@ -8,10 +8,9 @@ import { toast } from 'react-toastify';
 import CloseIcon from '@mui/icons-material/Close';
 import AddIcon from '@mui/icons-material/Add';
 import { useTranslation } from 'react-i18next';
-import Checkbox from '@mui/material/Checkbox';
 import Chip from '@mui/material/Chip';
 
-export default function CartItem({ item, image, selected, onSelect }) {
+export default function CartItem({ item, image }) {
 
   const { t } = useTranslation();
   const { mutate: updateCartItem, isPending } = useUpdateCartItem();
@@ -44,15 +43,6 @@ export default function CartItem({ item, image, selected, onSelect }) {
     }}>
       <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: { xs: 1, md: 2 }, flex: 1, minWidth: 0, paddingInlineEnd: { xs: 3, md: 0 } }}>
 
-        <Checkbox
-          size='small'
-          checked={selected}
-          onChange={(e) => onSelect(e.target.checked)}
-          disabled={isRemovePending}
-          slotProps={{ input: { 'aria-label': `${t('cart.selectItem')} ${item.productName}` } }}
-          sx={{ p: 0.5 }}
-        />
-
         {image &&
           <Box component='img' src={image} alt={item.productName} sx={{
             width: { xs: 70, md: 110 }, height: { xs: 90, md: 130 },
@@ -71,7 +61,7 @@ export default function CartItem({ item, image, selected, onSelect }) {
           </Typography>
 
           <Typography variant='body2' color='text.secondary' sx={{ fontSize: '0.8rem' }}>
-            {t('cart.single')}: {item.price}
+            {t('cart.single')}: ${item.price}
           </Typography>
         </Box>
       </Box>

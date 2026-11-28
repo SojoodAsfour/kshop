@@ -28,20 +28,25 @@ export default function Checkout() {
     const handleCheckout = () => {
         checkout(paymentMethod, {
             onSuccess: (response) => {
-                console.log("Checkout response:", response);
+                if (!response.success) {
+                    toast.error(t('checkout.orderError'));
+                    return;
+                }
                 if (paymentMethod === 'Visa') {
                     window.location.href = response.url
                     return;
                 } else if (paymentMethod === 'Cash') {
                     toast.success(t('checkout.orderSuccess'));
-                    navigate('/cart');
+                    navigate('/confirmation', {
+                        state: { paymentMethod: 'Cash' },
+                        replace: true
+                    });
                 } else {
                     toast.error(t('checkout.orderError'));
-                    console.log("Error", error);
                 }
             },
             onError: (error) => {
-                console.log("Error", error);
+                toast.error(t('checkout.orderError'));
             }
         });
     }
@@ -92,14 +97,14 @@ export default function Checkout() {
                     gap: { xs: 2, md: 3 }, alignItems: 'start',
                 }}>
 
-                    <Box sx={{ minWidth: 0 }}>
+                    <Box sx={{ minWidth: 0, order: { xs: 2, md: 1 } }}>
                         <CheckoutSummary items={data?.items || []} products={products} total={data?.cartTotal || 0}
                             paymentMethod={paymentMethod} isPending={isCheckoutPending} onCheckout={handleCheckout} />
                     </Box>
 
 
-                    <Box sx={{ minWidth: 0 }}>
-                        <CheckoutPayment paymentMethod={paymentMethod} onPaymentChange={setPaymentMethod} />
+                    <Box sx={{ minWidth: 0, order: { xs: 1, md: 2 } }}>
+                        <CheckoutPayment paymentMethod={paymentMethod} onPaymentChange={setPaymentMethod} isPending={isCheckoutPending} />
                     </Box>
 
                 </Box>

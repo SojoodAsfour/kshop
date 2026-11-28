@@ -6,15 +6,17 @@ export default function useCheckout() {
 
     const queryClient = useQueryClient();
     const checkout = async (paymentMethod) => {
-        const response = await authAxiosInstance.post('/Checkouts', {PaymentMethod: paymentMethod});
+        const response = await authAxiosInstance.post('/Checkouts', { PaymentMethod: paymentMethod });
         return response.data;
     }
 
     return (
         useMutation({
             mutationFn: checkout,
-            onSuccess: () => {
-                queryClient.invalidateQueries({ queryKey: ['cart'] });
+            onSuccess: (response, paymentMethod) => {
+                if (response.success && paymentMethod === 'Cash') {
+                    queryClient.invalidateQueries({ queryKey: ['cart'] });
+                }
             }
         })
     )

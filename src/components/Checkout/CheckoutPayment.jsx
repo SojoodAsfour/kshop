@@ -4,7 +4,7 @@ import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
 import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined';
 import { useTranslation } from 'react-i18next';
 
-export default function CheckoutPayment({ paymentMethod, onPaymentChange }) {
+export default function CheckoutPayment({ paymentMethod, onPaymentChange, isPending }) {
 
     const { t } = useTranslation();
 
@@ -35,7 +35,7 @@ export default function CheckoutPayment({ paymentMethod, onPaymentChange }) {
                 {paymentMethods.map((method) => (
                     <Box key={method.value} sx={{ border: 1, borderColor: paymentMethod === method.value ? 'primary.main' : 'divider', bgcolor: paymentMethod === method.value ? 'background.soft' : 'background.paper', borderRadius: 2, p: { xs: 1, md: 1.5 }, transition: '0.2s' }}>
 
-                        <FormControlLabel value={method.value}
+                        <FormControlLabel value={method.value} disabled={isPending}
                             control={<Radio size='small' />}
                             sx={{ m: 0, width: '100%', alignItems: 'flex-start', '& .MuiFormControlLabel-label': { flex: 1, minWidth: 0 } }}
                             label={
