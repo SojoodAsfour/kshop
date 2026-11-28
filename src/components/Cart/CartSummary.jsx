@@ -72,7 +72,7 @@ export default function CartSummary({ total, selectedCount, onCheckout }) {
                     {t('cart.totalNote')}
                 </Typography>
 
-                <CustomButton fullWidth variant='contained' disabled={selectedCount === 0 || !onCheckout} onClick={onCheckout} sx={{
+                <CustomButton fullWidth variant='contained' disabled={selectedCount === 0} onClick={() => navigate('/checkout')} sx={{
                     mt: { xs: 2, md: 3 }, borderRadius: 5, display: 'flex', alignItems: 'center', gap: 1,
                     fontSize: { xs: '0.7rem', sm: '0.875rem' }, flexWrap: 'wrap'
                 }}>

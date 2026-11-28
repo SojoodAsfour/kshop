@@ -326,5 +326,22 @@
         "resetPasswordNumber": "Password must contain a number",
         "resetPasswordSymbol": "Password must contain a symbol",
         "confirmPasswordRequired": "Confirm Password is required"
+    },
+    "checkout": {
+        "breadcrumb": "Checkout",
+        "bag": "Bag",
+        "shippingPayment": "Shipping & Payment",
+        "confirmation": "Confirmation",
+        "paymentMethod": "Payment Method",
+        "visa": "Visa Card",
+        "visaDescription": "Pay online using your Visa card.",
+        "cash": "Cash on Delivery",
+        "cashDescription": "Pay when you receive your order.",
+        "inYourBag": "In Your Bag",
+        "totalDue": "Total Due",
+        "proceedToPayment": "Proceed to Payment",
+        "placeOrder": "Place Order",
+        "orderSuccess": "Your order has been placed successfully.",
+        "orderError": "Unable to complete your order. Please try again."
     }
 }

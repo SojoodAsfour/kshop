@@ -104,6 +104,14 @@ export default function Navbar() {
                   {t('nav.logout')}
                 </MenuItem>
               </Menu>
+
+              <Tooltip title={t('nav.viewCart')}>
+                <IconButton component={Link} to="/cart" sx={{ color: 'primary.main' }}>
+                  <Badge badgeContent={cartCount} color="primary">
+                    <ShoppingBagOutlinedIcon fontSize="small" />
+                  </Badge>
+                </IconButton>
+              </Tooltip>
             </>
           ) : (
             <IconButton component={Link} to="/login" sx={{ color: 'text.primary' }}>
@@ -111,15 +119,6 @@ export default function Navbar() {
             </IconButton>
           )}
 
-
-
-          <Tooltip title={t('nav.viewCart')}>
-            <IconButton component={Link} to="/cart" sx={{ color: 'primary.main' }}>
-              <Badge badgeContent={cartCount} color="primary">
-                <ShoppingBagOutlinedIcon fontSize="small" />
-              </Badge>
-            </IconButton>
-          </Tooltip>
 
           <Tooltip title={mode === 'light' ? t('nav.darkMode') : t('nav.lightMode')}>
             <IconButton onClick={toggleMode} sx={{ display: { xs: 'none', md: 'flex' }, color: 'primary.main' }} aria-label={t('nav.toggleTheme')}>

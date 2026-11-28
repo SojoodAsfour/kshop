@@ -2,7 +2,6 @@ import React from 'react'
 import useCart from '../../hooks/useCart';
 import { Typography } from '@mui/material';
 import { Box } from '@mui/system';
-import { useAuthStore } from '../../store/useAuthStore';
 import CustomButton from '../../components/ui/CustomButton';
 import { useNavigate } from 'react-router-dom';
 import { CircularProgress } from '@mui/material';
@@ -35,7 +34,6 @@ export default function Cart() {
         });
     }
 
-    const token = useAuthStore((state) => state.token);
     const { data, isPending, isError } = useCart();
     const { data: products } = useProducts();
     const [openConfirm, setOpenConfirm] = useState(false);
@@ -47,21 +45,6 @@ export default function Cart() {
     const selectedTotal = data?.items?.filter((item) => selectedItems.includes(item.productId)).reduce((total, item) => total + Number(item.totalPrice), 0) || 0;
     const handleSelectAll = (checked) => {
         setSelectedIds(checked ? itemIds : []);
-    }
-
-    if (!token) {
-        return (
-            <PageContainer>
-                <Box sx={{ py: 8, textAlign: 'center' }}>
-                    <Typography variant='h5'>
-                        {t('cart.loginRequired')}
-                    </Typography>
-                    <CustomButton variant='contained' sx={{ display: 'block', mx: 'auto', mt: 2 }} onClick={() => navigate('/login')}>
-                        {t('nav.login')}
-                    </CustomButton>
-                </Box>
-            </PageContainer>
-        )
     }
 
     if (isPending) {

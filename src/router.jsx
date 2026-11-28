@@ -8,9 +8,11 @@ import ForgotPassword from "./pages/ForgotPassword/ForgotPassword.jsx";
 import OTPVerification from "./pages/OTPVerification/OTPVerification.jsx";
 import ResetPassword from "./pages/ResetPassword/ResetPassword.jsx";
 import ProductDetails from "./pages/ProductDetails.jsx";
-import Cart from "./pages/Cart/Cart.jsx";
 import Products from './components/Products/Products';
 import Categories from './components/Categories/Categories';
+import ProtectedRouter from "./ProtectedRouter.jsx";
+import Cart from "./pages/Cart/Cart.jsx";
+import Checkout from "./pages/Checkout/Checkout.jsx";
 
 const router = createBrowserRouter([
     {
@@ -18,20 +20,8 @@ const router = createBrowserRouter([
         element: <MainLayout />,
         children: [
             {
-                index: true,
-                element: <Home />
-            },
-            {
-                path: "home",
-                element: <Home />
-            },
-            {
                 path: "products/:id",
                 element: <ProductDetails />
-            },
-            {
-                path: "cart",
-                element: <Cart />
             },
             {
                 path: 'shop',
@@ -41,6 +31,27 @@ const router = createBrowserRouter([
                 path: 'categories',
                 element: <Categories />
             },
+            {
+                element: <ProtectedRouter />,
+                children: [
+                    {
+                        path: 'cart',
+                        element: <Cart />
+                    }, 
+                    {
+                        index: true,
+                        element: <Home />
+                    },
+                    {
+                        path: "home",
+                        element: <Home />
+                    },
+                    {
+                        path: "checkout",
+                        element: <Checkout />
+                    },
+                ]
+            }
         ]
     },
     {

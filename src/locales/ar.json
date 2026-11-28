@@ -330,5 +330,22 @@
         "resetPasswordNumber": "يجب أن تحتوي كلمة المرور على رقم",
         "resetPasswordSymbol": "يجب أن تحتوي كلمة المرور على رمز خاص",
         "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب"
+    },
+    "checkout": {
+        "breadcrumb": "إتمام الطلب",
+        "bag": "حقيبة التسوق",
+        "shippingPayment": "التوصيل والدفع",
+        "confirmation": "تأكيد الطلب",
+        "paymentMethod": "طريقة الدفع",
+        "visa": "بطاقة فيزا",
+        "visaDescription": "ادفع إلكترونيًا باستخدام بطاقة فيزا.",
+        "cash": "الدفع عند الاستلام",
+        "cashDescription": "ادفع عند استلام طلبك.",
+        "inYourBag": "في حقيبة التسوق",
+        "totalDue": "المبلغ المستحق",
+        "proceedToPayment": "متابعة الدفع",
+        "placeOrder": "تأكيد الطلب",
+        "orderSuccess": "تم إنشاء طلبك بنجاح.",
+        "orderError": "تعذر إتمام طلبك. يرجى المحاولة مرة أخرى."
     }
 }
