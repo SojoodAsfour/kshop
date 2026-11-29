@@ -345,5 +345,12 @@
         "orderError": "Unable to complete your order. Please try again.",
         "orderConfirmed": "Order Confirmed",
         "thankYou": "Thank You for Your Order!"
+    },
+    "profile": {
+        "fetchError": "Failed to load profile information.",
+        "home": "Home",
+        "account": "My Account",
+        "title": "Client Dossier & Preferences",
+        "description": "Manage your personal information, orders and account security."
     }
 }

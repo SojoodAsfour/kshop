@@ -14,6 +14,7 @@ import ProtectedRouter from "./ProtectedRouter.jsx";
 import Cart from "./pages/Cart/Cart.jsx";
 import Checkout from "./pages/Checkout/Checkout.jsx";
 import Confirmation from './pages/Confirmation/Confirmation';
+import ProfileLayout from './pages/Profile/ProfileLayout';
 
 const router = createBrowserRouter([
     {
@@ -81,7 +82,29 @@ const router = createBrowserRouter([
             {
                 path: "reset-password",
                 element: <ResetPassword />
-            }
+            },
+            {
+                path: 'profile',
+                element: <ProfileLayout />,
+                children: [
+                    {
+                        index: true,
+                        element: <div>Personal Information</div>
+                    },
+                    {
+                        path: 'orders',
+                        element: <div>My Orders</div>
+                    },
+                    {
+                        path: 'change-email',
+                        element: <div>Change Email</div>
+                    },
+                    {
+                        path: 'change-password',
+                        element: <div>Change Password</div>
+                    }
+                ]
+            },
         ]
     }
 ]);
