@@ -351,6 +351,12 @@
         "home": "Home",
         "account": "My Account",
         "title": "Client Dossier & Preferences",
-        "description": "Manage your personal information, orders and account security."
+        "description": "Manage your personal information, orders and account security.",
+        "totalOrders": "Total Orders",
+        "navigation": "Account Navigation",
+        "personalInformation": "Personal Information",
+        "myOrders": "My Orders",
+        "changeEmail": "Change Email",
+        "changePassword": "Change Password"
     }
 }
