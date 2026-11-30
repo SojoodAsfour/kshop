@@ -58,23 +58,6 @@ export default function ForgotPassword() {
           </Alert>) : null}
 
           <Box component="form" onSubmit={handleSubmit(onsubmit)} noValidate>
-            <Box sx={{
-              display: 'flex', alignItems: 'center',
-              gap: 1, bgcolor: 'background.soft',
-              borderRadius: '6px', p: 1, mb: 2
-            }}>
-              <VerifiedUserOutlinedIcon
-                sx={{
-                  color: 'primary.main',
-                  fontSize: '16px'
-                }}
-              />
-
-              <Typography sx={{ fontSize: '11px', color: 'natural.main' }}>
-                {t('forgotPassword.securityNote')}
-              </Typography>
-            </Box>
-
             <Box sx={{ mt: 3 }}>
 
               <Typography sx={{ fontSize: '11px', fontWeight: 'bold', color: 'natural.main', mb: 1 }}>

@@ -87,6 +87,7 @@ const darkPalette = {
 
 export const getTheme = (mode, dir) => {
   return createTheme({
+    direction: dir,
     spacing: 8,
 
     breakpoints: {

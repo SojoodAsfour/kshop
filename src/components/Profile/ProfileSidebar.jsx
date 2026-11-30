@@ -1,5 +1,5 @@
 import React from 'react'
-import { Box, Paper, Typography } from '@mui/material';
+import { List, ListItemButton, Paper, Typography } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlined';
@@ -25,10 +25,10 @@ export default function ProfileSidebar() {
             <Typography variant='overline' color='text.secondary' sx={{ px: 1, fontWeight: 600 }}>
                 {t('profile.navigation')}
             </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mt: 1 }}>
+            <List disablePadding sx={{ display: 'flex', flexDirection: 'column', gap: 1, mt: 1 }}>
+
                 {links.map((link) => (
-                    <Box key={link.path} component={NavLink} to={link.path} end={link.end} sx={{
-                        display: 'flex', alignItems: 'center', gap: 1.5,
+                    <ListItemButton key={link.path} component={NavLink} to={link.path} end={link.end} sx={{ display: 'flex', alignItems: 'center', gap: 1.5,
                         p: 1.5, borderRadius: 1.5, textDecoration: 'none',
                         color: 'text.secondary', transition: 'all 0.2s ease',
                         '&:hover': {
@@ -43,14 +43,17 @@ export default function ProfileSidebar() {
                     }}>
 
                         <link.icon sx={{ fontSize: 22 }} />
+
                         <Typography variant='body2' sx={{ flex: 1, fontWeight: 'inherit' }}>
                             {t(link.label)}
                         </Typography>
+
                         {i18n.dir() === 'rtl' ? <ChevronLeftIcon fontSize='small' /> : <ChevronRightIcon fontSize='small' />}
 
-                    </Box>
+                    </ListItemButton>
                 ))}
-            </Box>
+
+            </List>
         </Paper>
     )
 }
