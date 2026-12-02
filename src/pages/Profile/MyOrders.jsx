@@ -36,44 +36,46 @@ export default function MyOrders() {
                     </Typography>
                 </Box>
             ) : (
-                <TableContainer sx={{ overflowX: 'auto' }}>
-                    <Table sx={{ minWidth: 450 }}>
-                        <TableHead>
-                            <TableRow sx={{ bgcolor: 'background.soft' }}>
-                                <TableCell>{t('profile.orderId')}</TableCell>
-                                <TableCell>{t('profile.orderDate')}</TableCell>
-                                <TableCell>{t('profile.amount')}</TableCell>
-                                <TableCell>{t('profile.paymentStatus')}</TableCell>
-                            </TableRow>
-                        </TableHead>
-                        <TableBody>
-                            {paginatedOrders.map((order) => (
-                                <TableRow key={order.id} hover>
-
-                                    <TableCell sx={{ color: 'primary.main', fontWeight: 600 }}>
-                                        #{order.id}
-                                    </TableCell>
-
-                                    <TableCell>
-                                        {new Date(order.orderDate).toLocaleDateString(i18n.language)}
-                                    </TableCell>
-
-                                    <TableCell sx={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
-                                        ${order.amountPaid.toFixed(2)}
-                                    </TableCell>
-
-                                    <TableCell>
-                                        <Chip size='small' variant='outlined'
-                                            label={order.paymentStatus === 'paid' ? t('profile.paid') : order.paymentStatus === 'unpaid' ? t('profile.unpaid') : t('profile.notSpecified')}
-                                            color={order.paymentStatus === 'paid' ? 'success' : order.paymentStatus === 'unpaid' ? 'warning' : 'default'}
-                                        />
-                                    </TableCell>
-
+                <>
+                    <TableContainer sx={{ overflowX: 'auto' }}>
+                        <Table sx={{ minWidth: 450 }}>
+                            <TableHead>
+                                <TableRow sx={{ bgcolor: 'background.soft' }}>
+                                    <TableCell>{t('profile.orderId')}</TableCell>
+                                    <TableCell>{t('profile.orderDate')}</TableCell>
+                                    <TableCell>{t('profile.amount')}</TableCell>
+                                    <TableCell>{t('profile.paymentStatus')}</TableCell>
                                 </TableRow>
-                            ))}
+                            </TableHead>
+                            <TableBody>
+                                {paginatedOrders.map((order) => (
+                                    <TableRow key={order.id} hover>
 
-                        </TableBody>
-                    </Table>
+                                        <TableCell sx={{ color: 'primary.main', fontWeight: 600 }}>
+                                            #{order.id}
+                                        </TableCell>
+
+                                        <TableCell>
+                                            {new Date(order.orderDate).toLocaleDateString(i18n.language)}
+                                        </TableCell>
+
+                                        <TableCell sx={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
+                                            ${order.amountPaid.toFixed(2)}
+                                        </TableCell>
+
+                                        <TableCell>
+                                            <Chip size='small' variant='outlined'
+                                                label={order.paymentStatus === 'paid' ? t('profile.paid') : order.paymentStatus === 'unpaid' ? t('profile.unpaid') : t('profile.notSpecified')}
+                                                color={order.paymentStatus === 'paid' ? 'success' : order.paymentStatus === 'unpaid' ? 'warning' : 'default'}
+                                            />
+                                        </TableCell>
+
+                                    </TableRow>
+                                ))}
+
+                            </TableBody>
+                        </Table>
+                    </TableContainer>
 
                     <TablePagination component='div' count={orders.length}
                         page={page} rowsPerPage={rowsPerPage}
@@ -86,8 +88,22 @@ export default function MyOrders() {
                         getItemAriaLabel={(type) => t(`profile.pagination.${type}`)}
                         labelRowsPerPage={t('profile.rowsPerPage')}
                         labelDisplayedRows={({ from, to, count }) => t('profile.displayedRows', { from, to, count })}
+                        sx={{
+                            '& .MuiTablePagination-toolbar': {
+                                flexWrap: { xs: 'wrap', sm: 'nowrap' },
+                                justifyContent: 'flex-end',
+                                px: 0,
+                                gap: { xs: 1, sm: 0 }
+                            },
+                            '& .MuiTablePagination-spacer': {
+                                display: { xs: 'none', sm: 'block' }
+                            },
+                            '& .MuiTablePagination-actions': {
+                                ml: { xs: 0, sm: 2 }
+                            }
+                        }}
                     />
-                </TableContainer>
+                </>
             )}
 
         </Paper>

@@ -19,7 +19,8 @@
         "about": "من نحن",
         "contact": "تواصل معنا",
         "switchToArabic": "التبديل إلى العربية",
-        "switchToEnglish": "التبديل إلى الإنجليزية"
+        "switchToEnglish": "التبديل إلى الإنجليزية",
+        "myAccount": "حسابي"
     },
     "home": {
         "categories": "الفئات",
@@ -244,7 +245,9 @@
         "addReview": "إضافة تقييم",
         "loadError": "حدث خطأ أثناء تحميل المنتجات",
         "addedSuccess": "تمت إضافة المنتج إلى السلة!",
-        "fetchError": "حدث خطأ أثناء جلب المنتجات"
+        "fetchError": "حدث خطأ أثناء جلب المنتجات",
+        "readMore": "اقرأ المزيد",
+        "readLess": "عرض أقل"
     },
     "common": {
         "loading": "جارٍ التحميل...",

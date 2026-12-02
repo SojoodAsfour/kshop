@@ -19,7 +19,8 @@
         "about": "About",
         "contact": "Contact",
         "switchToArabic": "Switch to Arabic",
-        "switchToEnglish": "Switch to English"
+        "switchToEnglish": "Switch to English",
+        "myAccount": "My Account"
     },
     "home": {
         "categories": "Categories",
@@ -240,7 +241,9 @@
         "addReview": "Add Review",
         "loadError": "Error fetching Products",
         "addedSuccess": "Product added to cart!",
-        "fetchError": "Error fetching Products"
+        "fetchError": "Error fetching Products",
+        "readMore": "Read More",
+"readLess": "Read Less"
     },
     "common": {
         "loading": "Loading...",

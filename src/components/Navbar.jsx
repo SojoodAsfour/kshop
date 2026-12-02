@@ -15,6 +15,9 @@ import MenuIcon from '@mui/icons-material/Menu';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import { useTranslation } from 'react-i18next';
+import { Divider, ListItemIcon } from '@mui/material';
+import LanguageIcon from '@mui/icons-material/Language';
+import LogoutIcon from '@mui/icons-material/Logout';
 
 const navLinks = [
   { name: 'nav.home', path: '/' },
@@ -43,22 +46,39 @@ export default function Navbar() {
 
         <IconButton onClick={(e) => setMobileMenu(e.currentTarget)} sx={{ display: { xs: 'flex', md: 'none' }, color: 'primary.main' }} aria-label={t('nav.openMenu')}>
           <MenuIcon />
-
-          <Menu anchorEl={mobileMenu} open={Boolean(mobileMenu)} onClose={() => setMobileMenu(null)}>
-            {navLinks.map((link) => (
-              <MenuItem key={link.path} component={NavLink} to={link.path} onClick={() => setMobileMenu(null)}
-                sx={{
-                  fontSize: '0.8rem', color: 'text.primary',
-                  '&.active': {
-                    color: 'primary.main',
-                    bgcolor: 'background.soft'
-                  }
-                }}>
-                {t(link.name)}
-              </MenuItem>
-            ))}
-          </Menu>
         </IconButton>
+
+        <Menu anchorEl={mobileMenu} open={Boolean(mobileMenu)} onClose={() => setMobileMenu(null)}>
+          {navLinks.map((link) => (
+            <MenuItem key={link.path} component={NavLink} to={link.path} onClick={() => setMobileMenu(null)}
+              sx={{
+                fontSize: '0.8rem', color: 'text.primary',
+                '&.active': {
+                  color: 'primary.main',
+                  bgcolor: 'background.soft'
+                }
+              }}>
+              {t(link.name)}
+            </MenuItem>
+          ))}
+
+          <Divider />
+
+          <MenuItem onClick={toggleMode} sx={{ fontSize: '0.8rem', color: 'text.primary' }}>
+            <ListItemIcon sx={{ color: 'primary.main' }}>
+              {mode === 'light' ? <DarkModeIcon fontSize="small" /> : <LightModeIcon fontSize="small" />}
+            </ListItemIcon>
+            {mode === 'light' ? t('nav.darkMode') : t('nav.lightMode')}
+          </MenuItem>
+
+          <MenuItem onClick={toggleLanguage} sx={{ fontSize: '0.8rem', color: 'text.primary' }}>
+            <ListItemIcon sx={{ color: 'primary.main' }}>
+              <LanguageIcon fontSize="small" />
+            </ListItemIcon>
+            {t('nav.switchLanguage')}
+          </MenuItem>
+        </Menu>
+
         <BrandLogo />
         <Box sx={{ display: { xs: 'none', md: 'flex' }, flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: 2 }}>
           {navLinks.map((link) => (
@@ -97,10 +117,24 @@ export default function Navbar() {
               </IconButton>
 
               <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)}>
+
+                <MenuItem component={NavLink} to="/profile" onClick={() => setAnchorEl(null)}
+                  sx={{ fontSize: '0.8rem', color: 'text.primary' }}>
+                  <ListItemIcon sx={{ color: 'primary.main' }}>
+                    <PersonOutlinedIcon fontSize="small" />
+                  </ListItemIcon>
+                  {t('nav.myAccount')}
+                </MenuItem>
+
+                <Divider />
+
                 <MenuItem onClick={() => {
                   logout();
                   setAnchorEl(null);
-                }}>
+                }} sx={{ fontSize: '0.8rem', color: 'text.primary' }}>
+                  <ListItemIcon sx={{ color: 'primary.main' }}>
+                    <LogoutIcon fontSize="small" />
+                  </ListItemIcon>
                   {t('nav.logout')}
                 </MenuItem>
               </Menu>
