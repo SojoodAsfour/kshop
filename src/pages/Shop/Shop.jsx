@@ -5,26 +5,46 @@ import { useProducts } from '../../hooks/UseProducts';
 import ProductCard from '../../components/ui/ProductCard';
 import PageContainer from '../../components/ui/PageContainer';
 import { useTranslation } from 'react-i18next';
-import { Breadcrumbs, Pagination } from '@mui/material';
+import { Breadcrumbs } from '@mui/material';
 import { Link } from 'react-router-dom';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import { useState } from 'react';
+import ProductPagination from '../../components/Shop/ProductPagination';
+import ProductToolbar from '../../components/Shop/ProductToolbar';
+import useDebounce from '../../hooks/useDebounce';
 
 export default function Shop() {
 
     const { t, i18n } = useTranslation();
     const [page, setPage] = useState(1);
-    const productsPerPage = 2;
+    const [search, setSearch] = useState('');
+    const [sort, setSort] = useState('default');
+    const productsPerPage = 3;
+
+    const debouncedSearch = useDebounce(search, 500);
+    const [sortBy, ascending] = sort.split('-');
+
     const { data, isPending, isError } = useProducts({
         page: page,
-        limit: productsPerPage
+        limit: productsPerPage,
+        search: debouncedSearch.trim() || undefined,
+        sortBy: sort === 'default' ? undefined : sortBy,
+        ascending: sort === 'default' ? undefined : ascending === 'true'
     });
     const products = data?.data || [];
     const totalCount = data?.totalCount || 0;
     const pageCount = Math.ceil(totalCount / productsPerPage);
 
-    if (isPending) {
+    const handleSearchChange = (value) => {
+        setSearch(value);
+        setPage(1);
+    }
+    const handleSortChange = (value) => {
+        setSort(value);
+        setPage(1);
+    }
+    if (isPending && !data) {
         return (
             <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', py: 8 }}>
                 <CircularProgress />
@@ -42,7 +62,11 @@ export default function Shop() {
 
     return (
         <PageContainer>
-            <Box sx={{ pt: { xs: 4, md: 5 }, pb: { xs: 5, md: 8 } }}>
+            <Box sx={{
+                pt: { xs: 4, md: 5 },
+                pb: { xs: 5, md: 8 },
+            }}>
+
                 <Breadcrumbs separator={i18n.language === 'ar' ? <NavigateBeforeIcon fontSize='small' /> : <NavigateNextIcon fontSize='small' />}
                     aria-label={t('productDetails.breadcrumbs')} sx={{ mb: 3 }}>
 
@@ -69,12 +93,14 @@ export default function Shop() {
                     {t('products.description')}
                 </Typography>
 
-                <Box sx={{ display: 'grid', gap: { xs: 3, md: 4 }, alignItems: 'start',
+                <Box sx={{
+                    display: 'grid', gap: { xs: 3, md: 4 }, alignItems: 'start',
                     gridTemplateColumns: {
                         xs: 'minmax(0, 1fr)',
                         md: '240px minmax(0, 1fr)'
                     }
                 }}>
+
                     <Box sx={{
                         display: { xs: 'none', md: 'block' },
                         bgcolor: 'background.paper',
@@ -87,6 +113,16 @@ export default function Shop() {
                     </Box>
 
                     <Box sx={{ minWidth: 0 }}>
+
+                        <ProductToolbar search={search} onSearchChange={handleSearchChange}
+                            sort={sort} onSortChange={handleSortChange}
+                            totalCount={totalCount} visibleCount={products.length}
+                        />
+
+                        {products.length === 0 && (
+                            <Alert severity='info'>{t('products.noResults')}</Alert>
+                        )}
+
                         <Box sx={{
                             display: 'grid', gap: 2, gridTemplateColumns: {
                                 xs: 'repeat(1, minmax(0, 1fr))',
@@ -100,12 +136,11 @@ export default function Shop() {
                             ))}
 
                         </Box>
-                        {pageCount > 1 && (<Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
-                            <Pagination count={pageCount} page={page}
-                                onChange={(event, value) => setPage(value)}
-                                color='primary' />
-                        </Box>
-                        )}
+
+                        <ProductPagination page={page} pageCount={pageCount}
+                            onPageChange={setPage}
+                        />
+
                     </Box>
                 </Box>
             </Box>

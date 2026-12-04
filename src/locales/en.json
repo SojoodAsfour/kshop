@@ -92,7 +92,16 @@
         "description": "Every object reflects precision finish and natural materiality.",
         "productNumber": "PRODUCT",
         "exploreAll": "Explore All Products",
-        "filters": "Filters"
+        "filters": "Filters",
+        "resultsCount": "Showing {{count}} of {{total}} products",
+        "defaultSort": "Default sorting",
+        "nameAsc": "Name: A to Z",
+        "nameDesc": "Name: Z to A",
+        "priceAsc": "Price: Low to High",
+        "priceDesc": "Price: High to Low",
+        "rateAsc": "Rating: Low to High",
+        "rateDesc": "Rating: High to Low",
+        "noResults": "No products found"
     },
     "login": {
         "title": "Sign In",
