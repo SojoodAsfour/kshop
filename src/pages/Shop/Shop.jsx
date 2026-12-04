@@ -1,0 +1,114 @@
+import React from 'react'
+import Box from '@mui/material/Box';
+import { Alert, CircularProgress, Typography } from '@mui/material';
+import { useProducts } from '../../hooks/UseProducts';
+import ProductCard from '../../components/ui/ProductCard';
+import PageContainer from '../../components/ui/PageContainer';
+import { useTranslation } from 'react-i18next';
+import { Breadcrumbs, Pagination } from '@mui/material';
+import { Link } from 'react-router-dom';
+import NavigateNextIcon from '@mui/icons-material/NavigateNext';
+import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
+import { useState } from 'react';
+
+export default function Shop() {
+
+    const { t, i18n } = useTranslation();
+    const [page, setPage] = useState(1);
+    const productsPerPage = 2;
+    const { data, isPending, isError } = useProducts({
+        page: page,
+        limit: productsPerPage
+    });
+    const products = data?.data || [];
+    const totalCount = data?.totalCount || 0;
+    const pageCount = Math.ceil(totalCount / productsPerPage);
+
+    if (isPending) {
+        return (
+            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', py: 8 }}>
+                <CircularProgress />
+            </Box>
+        )
+    }
+
+    if (isError) {
+        return (
+            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', py: 8 }}>
+                <Alert severity="error">{t('products.errorFetching')}</Alert>
+            </Box>
+        )
+    }
+
+    return (
+        <PageContainer>
+            <Box sx={{ pt: { xs: 4, md: 5 }, pb: { xs: 5, md: 8 } }}>
+                <Breadcrumbs separator={i18n.language === 'ar' ? <NavigateBeforeIcon fontSize='small' /> : <NavigateNextIcon fontSize='small' />}
+                    aria-label={t('productDetails.breadcrumbs')} sx={{ mb: 3 }}>
+
+                    <Typography component={Link} to="/" variant='body2'
+                        sx={{ color: 'text.secondary', textDecoration: 'none', '&:hover': { color: 'primary.main' } }}>
+                        {t('nav.home')}
+                    </Typography>
+
+                    <Typography variant='body2' color='primary.main' aria-current='page'>
+                        {t('products.title')}
+                    </Typography>
+
+                </Breadcrumbs>
+
+                <Typography variant='overline' color='primary'>
+                    {t('products.selectedWorks')}
+                </Typography>
+
+                <Typography variant='h2' sx={{ mb: 2 }}>
+                    {t('products.exploreAll')}
+                </Typography>
+
+                <Typography variant='body2' color='text.secondary' sx={{ mb: 4 }}>
+                    {t('products.description')}
+                </Typography>
+
+                <Box sx={{ display: 'grid', gap: { xs: 3, md: 4 }, alignItems: 'start',
+                    gridTemplateColumns: {
+                        xs: 'minmax(0, 1fr)',
+                        md: '240px minmax(0, 1fr)'
+                    }
+                }}>
+                    <Box sx={{
+                        display: { xs: 'none', md: 'block' },
+                        bgcolor: 'background.paper',
+                        border: 1, borderColor: 'divider',
+                        borderRadius: 2, p: 3
+                    }}>
+                        <Typography variant='h6' sx={{ fontWeight: 600 }}>
+                            {t('products.filters')}
+                        </Typography>
+                    </Box>
+
+                    <Box sx={{ minWidth: 0 }}>
+                        <Box sx={{
+                            display: 'grid', gap: 2, gridTemplateColumns: {
+                                xs: 'repeat(1, minmax(0, 1fr))',
+                                sm: 'repeat(2, minmax(0, 1fr))',
+                                md: 'repeat(3, minmax(0, 1fr))'
+                            }
+                        }}>
+
+                            {products.map((product) => (
+                                <ProductCard key={product.id} product={product} />
+                            ))}
+
+                        </Box>
+                        {pageCount > 1 && (<Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
+                            <Pagination count={pageCount} page={page}
+                                onChange={(event, value) => setPage(value)}
+                                color='primary' />
+                        </Box>
+                        )}
+                    </Box>
+                </Box>
+            </Box>
+        </PageContainer>
+    )
+}

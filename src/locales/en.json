@@ -91,7 +91,8 @@
         "selectedWorks": "SELECTED WORKS",
         "description": "Every object reflects precision finish and natural materiality.",
         "productNumber": "PRODUCT",
-        "exploreAll": "Explore All Products"
+        "exploreAll": "Explore All Products",
+        "filters": "Filters"
     },
     "login": {
         "title": "Sign In",
@@ -255,7 +256,7 @@
         "reviewSuccess": "Your review has been added successfully.",
         "reviewError": "Failed to add your review.",
         "reviewNotReceived": "You can only review products you have received.",
-"reviewNotice": "You can only review products you have purchased and received."
+        "reviewNotice": "You can only review products you have purchased and received."
     },
     "common": {
         "loading": "Loading...",
