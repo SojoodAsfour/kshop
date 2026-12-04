@@ -231,19 +231,31 @@
         "cashOnDelivery": "Cash on Delivery"
     },
     "productDetails": {
-        "title": "Product Details",
         "price": "Price",
         "inStock": "In Stock",
         "outOfStock": "Out of Stock",
         "addToCart": "Add to Cart",
         "reviews": "Reviews",
-        "noReviews": "No reviews yet.",
         "addReview": "Add Review",
         "loadError": "Error fetching Products",
         "addedSuccess": "Product added to cart!",
         "fetchError": "Error fetching Products",
         "readMore": "Read More",
-"readLess": "Read Less"
+        "readLess": "Read Less",
+        "breadcrumbs": "Breadcrumb navigation",
+        "title": "Product Details",
+        "noReviews": "There are no reviews for this product yet.",
+        "writeReview": "Write a Review",
+        "reviewDescription": "Share your experience with this product.",
+        "loginToReview": "Please login to write a review.",
+        "yourRating": "Your Rating",
+        "yourComment": "Your Comment",
+        "commentPlaceholder": "Write your review here...",
+        "submitReview": "Submit Review",
+        "reviewSuccess": "Your review has been added successfully.",
+        "reviewError": "Failed to add your review.",
+        "reviewNotReceived": "You can only review products you have received.",
+"reviewNotice": "You can only review products you have purchased and received."
     },
     "common": {
         "loading": "Loading...",
@@ -328,7 +340,10 @@
         "resetPasswordUppercase": "Password must contain an uppercase letter",
         "resetPasswordNumber": "Password must contain a number",
         "resetPasswordSymbol": "Password must contain a symbol",
-        "confirmPasswordRequired": "Confirm Password is required"
+        "confirmPasswordRequired": "Confirm Password is required",
+        "ratingRequired": "Please select a rating",
+        "invalidRating": "Rating must be a whole number between 1 and 5",
+        "commentRequired": "Please enter your comment"
     },
     "checkout": {
         "breadcrumb": "Checkout",

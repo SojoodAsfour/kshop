@@ -235,19 +235,31 @@
         "cashOnDelivery": "الدفع عند الاستلام"
     },
     "productDetails": {
-        "title": "تفاصيل المنتج",
         "price": "السعر",
         "inStock": "متوفر",
         "outOfStock": "غير متوفر",
         "addToCart": "أضف إلى السلة",
         "reviews": "التقييمات",
-        "noReviews": "لا توجد تقييمات بعد.",
         "addReview": "إضافة تقييم",
         "loadError": "حدث خطأ أثناء تحميل المنتجات",
         "addedSuccess": "تمت إضافة المنتج إلى السلة!",
         "fetchError": "حدث خطأ أثناء جلب المنتجات",
         "readMore": "اقرأ المزيد",
-        "readLess": "عرض أقل"
+        "readLess": "عرض أقل",
+        "breadcrumbs": "مسار التنقل",
+        "title": "تفاصيل المنتج",
+        "noReviews": "لا توجد تقييمات لهذا المنتج حتى الآن.",
+        "writeReview": "أضف تقييمك",
+        "reviewDescription": "شارك تجربتك مع هذا المنتج.",
+        "loginToReview": "يرجى تسجيل الدخول لإضافة تقييم.",
+        "yourRating": "تقييمك",
+        "yourComment": "تعليقك",
+        "commentPlaceholder": "اكتب تعليقك هنا...",
+        "submitReview": "إرسال التقييم",
+        "reviewSuccess": "تم إضافة تقييمك بنجاح.",
+        "reviewError": "تعذر إضافة تقييمك.",
+        "reviewNotReceived": "يمكنك تقييم المنتجات التي استلمتها فقط.",
+        "reviewNotice": "يمكنك تقييم المنتجات التي قمت بشرائها واستلامها فقط."
     },
     "common": {
         "loading": "جارٍ التحميل...",
@@ -332,7 +344,10 @@
         "resetPasswordUppercase": "يجب أن تحتوي كلمة المرور على حرف إنجليزي كبير",
         "resetPasswordNumber": "يجب أن تحتوي كلمة المرور على رقم",
         "resetPasswordSymbol": "يجب أن تحتوي كلمة المرور على رمز خاص",
-        "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب"
+        "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب",
+        "ratingRequired": "يرجى اختيار التقييم",
+        "invalidRating": "يجب أن يكون التقييم عدداً صحيحاً بين 1 و5",
+        "commentRequired": "يرجى كتابة تعليقك"
     },
     "checkout": {
         "breadcrumb": "إتمام الطلب",
