@@ -101,7 +101,16 @@
         "priceDesc": "Price: High to Low",
         "rateAsc": "Rating: Low to High",
         "rateDesc": "Rating: High to Low",
-        "noResults": "No products found"
+        "noResults": "No products found",
+        "clearAll": "Clear All",
+        "allCategories": "All Categories",
+        "priceRange": "Price Range",
+        "minPrice": "Min",
+        "maxPrice": "Max",
+        "rating": "Rating",
+        "allRatings": "All Ratings",
+        "applyFilters": "Apply Filters",
+        "invalidPriceRange": "Invalid price range"
     },
     "login": {
         "title": "Sign In",

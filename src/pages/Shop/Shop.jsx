@@ -13,6 +13,14 @@ import { useState } from 'react';
 import ProductPagination from '../../components/Shop/ProductPagination';
 import ProductToolbar from '../../components/Shop/ProductToolbar';
 import useDebounce from '../../hooks/useDebounce';
+import ProductFilters from '../../components/Shop/ProductFilters';
+
+const initialFilters = {
+    categoryId: '',
+    minPrice: '',
+    maxPrice: '',
+    rate: ''
+};
 
 export default function Shop() {
 
@@ -20,6 +28,8 @@ export default function Shop() {
     const [page, setPage] = useState(1);
     const [search, setSearch] = useState('');
     const [sort, setSort] = useState('default');
+    const [filters, setFilters] = useState(initialFilters);
+    const [appliedFilters, setAppliedFilters] = useState(initialFilters);
     const productsPerPage = 3;
 
     const debouncedSearch = useDebounce(search, 500);
@@ -30,8 +40,13 @@ export default function Shop() {
         limit: productsPerPage,
         search: debouncedSearch.trim() || undefined,
         sortBy: sort === 'default' ? undefined : sortBy,
-        ascending: sort === 'default' ? undefined : ascending === 'true'
+        ascending: sort === 'default' ? undefined : ascending === 'true',
+        categoryId: appliedFilters.categoryId || undefined,
+        minPrice: appliedFilters.minPrice || undefined,
+        maxPrice: appliedFilters.maxPrice || undefined,
+        rate: appliedFilters.rate || undefined
     });
+
     const products = data?.data || [];
     const totalCount = data?.totalCount || 0;
     const pageCount = Math.ceil(totalCount / productsPerPage);
@@ -40,11 +55,31 @@ export default function Shop() {
         setSearch(value);
         setPage(1);
     }
+
     const handleSortChange = (value) => {
         setSort(value);
         setPage(1);
     }
-    if (isPending && !data) {
+
+    const handleFilterChange = (name, value) => {
+        setFilters((prev) => ({
+            ...prev,
+            [name]: value
+        }));
+    }
+
+    const handleApplyFilters = () => {
+        setAppliedFilters({ ...filters });
+        setPage(1);
+    }
+
+    const handleClearFilters = () => {
+        setFilters(initialFilters);
+        setAppliedFilters(initialFilters);
+        setPage(1);
+    }
+
+    if (isPending) {
         return (
             <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', py: 8 }}>
                 <CircularProgress />
@@ -101,15 +136,14 @@ export default function Shop() {
                     }
                 }}>
 
-                    <Box sx={{
-                        display: { xs: 'none', md: 'block' },
-                        bgcolor: 'background.paper',
-                        border: 1, borderColor: 'divider',
-                        borderRadius: 2, p: 3
-                    }}>
-                        <Typography variant='h6' sx={{ fontWeight: 600 }}>
-                            {t('products.filters')}
-                        </Typography>
+                    <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+
+                        <ProductFilters filters={filters}
+                            onFilterChange={handleFilterChange}
+                            onApplyFilters={handleApplyFilters}
+                            onClearFilters={handleClearFilters}
+                        />
+
                     </Box>
 
                     <Box sx={{ minWidth: 0 }}>
@@ -142,7 +176,9 @@ export default function Shop() {
                         />
 
                     </Box>
+
                 </Box>
+
             </Box>
         </PageContainer>
     )

@@ -101,7 +101,16 @@
         "priceDesc": "السعر: من الأعلى إلى الأقل",
         "rateAsc": "التقييم: من الأقل إلى الأعلى",
         "rateDesc": "التقييم: من الأعلى إلى الأقل",
-        "noResults": "لم يتم العثور على منتجات"
+        "noResults": "لم يتم العثور على منتجات",
+        "clearAll": "مسح الكل",
+        "allCategories": "جميع التصنيفات",
+        "priceRange": "نطاق السعر",
+        "minPrice": "الأدنى",
+        "maxPrice": "الأعلى",
+        "rating": "التقييم",
+        "allRatings": "جميع التقييمات",
+        "applyFilters": "تطبيق الفلاتر",
+        "invalidPriceRange": "نطاق الأسعار غير صالح"
     },
     "login": {
         "title": "تسجيل الدخول",
