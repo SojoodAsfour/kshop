@@ -445,5 +445,35 @@
         "passwordError": "Failed to update password. Please try again.",
         "showPassword": "Show password",
         "hidePassword": "Hide password"
+    },
+    "contact": {
+        "title": "Contact",
+        "subtitle": "HERE TO HELP",
+        "heading": "Get in Touch",
+        "description": "We're here to make your shopping experience as seamless as possible.",
+        "orderSupport": "Order Assistance",
+        "orderDescription": "View your order history and check your order status.",
+        "viewOrders": "View Orders",
+        "accountSupport": "Account Support",
+        "accountDescription": "Manage your account and personal information.",
+        "myAccount": "My Account",
+        "shoppingSupport": "Shopping Assistance",
+        "shoppingDescription": "Explore our products and discover our collections.",
+        "exploreShop": "Explore Shop",
+        "faq": {
+            "subtitle": "COMMON QUESTIONS",
+            "title": "Frequently Asked Questions",
+            "description": "Find helpful answers to your most common questions.",
+            "orderQuestion": "How can I place an order?",
+            "orderAnswer": "Browse our products, add your favorite items to your shopping cart, and proceed to checkout to complete your order.",
+            "paymentQuestion": "What payment methods are available?",
+            "paymentAnswer": "You can choose between cash and Visa payment at checkout.",
+            "cartQuestion": "Can I manage items in my shopping cart?",
+            "cartAnswer": "Yes, you can update product quantities, remove individual items, or clear your shopping cart before checkout.",
+            "trackingQuestion": "How can I check my order status?",
+            "trackingAnswer": "Sign in to your account and visit the My Orders section in your profile to view your orders and their current status.",
+            "passwordQuestion": "How can I reset my password?",
+            "passwordAnswer": "Select Forgot Password on the login page and follow the verification steps to reset your password."
+        }
     }
 }
