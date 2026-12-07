@@ -18,7 +18,7 @@ export default function Home() {
     token ? <Alert severity="success">{t('home.welcomeBack')}</Alert>: <Alert severity="info">{t('home.loginNotice')}</Alert>
    }
       <HeroSection />
-      <Categories title={t('home.shopByCategory')} showViewAll/>
+      <Categories title={t('home.shopByCategory')} showViewAll limit={4}/>
       <Products title={t('home.curatedEssentials')} limit={4}/>
       <FormTactileSection />
       <ManifestoSection />

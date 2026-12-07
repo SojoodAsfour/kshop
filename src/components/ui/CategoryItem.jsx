@@ -5,6 +5,7 @@ import { CardContent, Box, Typography } from '@mui/material';
 import { CardActionArea } from '@mui/material';
 import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 export default function CategoryItem({ category, index }) {
     const { t } = useTranslation();
@@ -25,7 +26,7 @@ export default function CategoryItem({ category, index }) {
             }
         }}>
 
-            <CardActionArea sx={{ height: '100%' }}>
+            <CardActionArea component={Link} to={`/shop?categoryId=${category.id}`} sx={{ height: '100%' }}>
                 <CardContent sx={{ minHeight: 210, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <Typography variant="caption" color="text.secondary">

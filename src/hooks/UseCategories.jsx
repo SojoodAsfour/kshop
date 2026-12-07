@@ -6,8 +6,29 @@ import { useLanguageStore } from '../store/languageStore.js';
 export const useCategories = () => {
     const language = useLanguageStore((state) => state.language);
     const getCategories = async () => {
-        const response = await axiosInstance.get('/Categories');
-        return response.data.response.data;
+        let page = 1;
+        let categories = [];
+        let totalCount = 0;
+        do {
+            const response = await axiosInstance.get('/Categories', {
+                params: {
+                    page: page,
+                    limit: 10
+                }
+            });
+
+            const result = response.data.response;
+
+            categories = [...categories, ...result.data];
+            totalCount = result.totalCount;
+            page++;
+
+            if (result.data.length === 0) {
+                break;
+            }
+
+        } while (categories.length < totalCount);
+        return categories;
     }
     return useQuery({
         queryKey: ['Categories', language],

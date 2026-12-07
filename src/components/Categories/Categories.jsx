@@ -8,10 +8,12 @@ import { Link } from 'react-router-dom';
 import { Button } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
-export default function Categories({ title = 'Categories', showViewAll = false }) {
+export default function Categories({ title = 'Categories', showViewAll = false, limit }) {
 
     const { data, isPending, isError } = useCategories();
     const {t} = useTranslation();
+
+    const visibleCategories = limit ? data?.slice(0, limit) : data;
 
     if (isPending) {
         return (
@@ -62,7 +64,7 @@ export default function Categories({ title = 'Categories', showViewAll = false }
                             md: "repeat(4, 1fr)",
                         }
                     }}>
-                        {data?.map((category, index) => (
+                        {visibleCategories?.map((category, index) => (
                             <CategoryItem key={category.id} category={category} index={index} />
                         ))}
                     </Box>
