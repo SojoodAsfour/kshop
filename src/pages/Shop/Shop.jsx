@@ -14,6 +14,8 @@ import ProductPagination from '../../components/Shop/ProductPagination';
 import ProductToolbar from '../../components/Shop/ProductToolbar';
 import useDebounce from '../../hooks/useDebounce';
 import ProductFilters from '../../components/Shop/ProductFilters';
+import ActiveFilterChips from '../../components/Shop/ActiveFilterChips';
+import MobileFiltersDrawer from '../../components/Shop/MobileFiltersDrawer';
 
 const initialFilters = {
     categoryId: '',
@@ -76,6 +78,20 @@ export default function Shop() {
     const handleClearFilters = () => {
         setFilters(initialFilters);
         setAppliedFilters(initialFilters);
+        setPage(1);
+    }
+
+    const handleRemoveFilter = (name) => {
+        setFilters((prev) => ({
+            ...prev,
+            [name]: ''
+        }));
+
+        setAppliedFilters((prev) => ({
+            ...prev,
+            [name]: ''
+        }));
+
         setPage(1);
     }
 
@@ -151,6 +167,17 @@ export default function Shop() {
                         <ProductToolbar search={search} onSearchChange={handleSearchChange}
                             sort={sort} onSortChange={handleSortChange}
                             totalCount={totalCount} visibleCount={products.length}
+                        />
+
+                        <MobileFiltersDrawer filters={filters}
+                            onFilterChange={handleFilterChange}
+                            onApplyFilters={handleApplyFilters}
+                            onClearFilters={handleClearFilters}
+                        />
+
+                        <ActiveFilterChips filters={appliedFilters}
+                            onRemoveFilter={handleRemoveFilter}
+                            onClearFilters={handleClearFilters}
                         />
 
                         {products.length === 0 && (
