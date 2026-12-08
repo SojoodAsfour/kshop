@@ -1,86 +1,82 @@
-
-import React, { useState } from 'react';
+import React from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import TextField from '@mui/material/TextField';
 import { Link } from 'react-router-dom';
 import { Navigate } from 'react-router-dom';
-import { useLocation } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import axios from 'axios';
-import { resetPasswordSchema } from '../../validations/authSchemas';
 import CustomButton from '../../components/ui/CustomButton';
 import OTPVerification from '../OTPVerification/OTPVerification';
 import { useTranslation } from 'react-i18next';
+import Alert from '@mui/material/Alert';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import AuthLeftSide from '../../components/ui/AuthLeftSide';
+import AuthHeader from '../../components/ui/AuthHeader';
+import AuthTextField from '../../components/ui/AuthTextField';
+import AuthPageContainer from '../../components/ui/AuthPageContainer';
+import useResetPassword from '../../hooks/useResetPassword';
 
 export default function ResetPassword() {
 
   const { t } = useTranslation();
-  const location = useLocation();
-  const email = location.state?.email;
-
-  const [newPassword, setNewPassword] = useState("");
-  const [showOTP, setShowOTP] = useState(false);
-  const [passwordError, setPasswordError] = useState("");
-
-  const { register, handleSubmit, formState: { errors } } = useForm({
-    resolver: yupResolver(resetPasswordSchema),
-    mode: "onBlur"
-  });
-
-  const onsubmit = async (data) => {
-    setPasswordError("");
-    setNewPassword(data.newPassword);
-    setShowOTP(true);
-  };
-
+  const { email, newPassword, showOTP, passwordError, register, handleSubmit, errors, onsubmit, handleBack } = useResetPassword();
   if (!email) {
     return <Navigate to="/forgot-password" replace />;
   }
-
   if (showOTP) {
     return (
       <OTPVerification email={email} newPassword={newPassword}
-        onBack={(message) => {
-          setPasswordError(message || "");
-          setShowOTP(false);
-        }} />
+        onBack={handleBack} />
     );
   }
 
   return (
-    <Box sx={{ maxWidth: '450px', mx: 'auto', mt: 5, p: 3 }}>
+    <Box sx={{ display: 'flex', minHeight: '100vh', flexDirection: { xs: 'column', md: 'row' } }}>
+      <AuthLeftSide />
+      <AuthPageContainer>
+        <AuthHeader
+          icon={LockOutlinedIcon}
+          title={t('resetPassword.title')}
+          description={t('resetPassword.description')}
+        />
 
-      <Typography variant="h4">
-        {t('resetPassword.title')}
-      </Typography>
-      
-      <Typography color="error">
-        {passwordError}
-      </Typography>
+        {passwordError ? <Alert severity="error" sx={{ mt: 2 }}>{passwordError}</Alert> : null}
+        <Box component="form" onSubmit={handleSubmit(onsubmit)} noValidate>
+          <AuthTextField
+            id="reset-newPassword"
+            type="password"
+            label={t('resetPassword.newPassword')}
+            icon={LockOutlinedIcon}
+            registration={register('newPassword')}
+            error={!!errors.newPassword}
+            helperText={errors.newPassword?.message}
+            sx={{ mt: 3 }}
+          />
 
-      <Typography sx={{ mt: 2 }}>
-        {t('resetPassword.description')}
-      </Typography>
+          <AuthTextField
+            id="reset-confirmPassword"
+            type="password"
+            label={t('resetPassword.confirmPassword')}
+            icon={LockOutlinedIcon}
+            registration={register('confirmPassword')}
+            error={!!errors.confirmPassword}
+            helperText={errors.confirmPassword?.message}
+            sx={{ mt: 2 }}
+          />
 
-      <Box component="form" onSubmit={handleSubmit(onsubmit)} noValidate>
+          <CustomButton type="submit" fullWidth sx={{ mt: 2 }}>
+            {t('resetPassword.continue')}
+          </CustomButton>
 
-        <TextField label={t('resetPassword.newPassword')} type="password" fullWidth margin="normal" {...register('newPassword')} error={!!errors.newPassword} helperText={errors.newPassword?.message} />
-        <TextField label={t('resetPassword.confirmPassword')} type="password" fullWidth margin="normal" {...register('confirmPassword')} error={!!errors.confirmPassword} helperText={errors.confirmPassword?.message} />
+        </Box>
 
-        <CustomButton type="submit" fullWidth sx={{ mt: 2 }}>
-          {t('resetPassword.continue')}
-        </CustomButton>
+        <Box sx={{ mt: 5, textAlign: 'center' }}>
+          <Typography sx={{ fontSize: '11px', color: 'natural.main', mb: 1 }}>
+            <Box component={Link} to="/forgot-password" sx={{ color: 'primary.main', fontWeight: 600, textDecoration: 'none', fontSize: '11px' }}>
+              {t('resetPassword.backToForgotPassword')}
+            </Box>
+          </Typography>
+        </Box>
 
-      </Box>
-
-      <Typography sx={{ mt: 2, textAlign: 'center' }}>
-        <Link to="/forgot-password">
-          {t('resetPassword.backToForgotPassword')}
-        </Link>
-      </Typography>
-
+      </AuthPageContainer>
     </Box>
   );
 }
