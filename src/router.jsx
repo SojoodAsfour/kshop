@@ -20,6 +20,7 @@ import MyOrders from './pages/Profile/MyOrders';
 import ChangeEmail from './pages/Profile/ChangeEmail';
 import ChangePassword from './pages/Profile/ChangePassword';
 import Contact from './pages/Contact/Contact.jsx';
+import About from './pages/About/About.jsx';
 
 const router = createBrowserRouter([
     {
@@ -41,6 +42,10 @@ const router = createBrowserRouter([
             {
                 path: 'contact',
                 element: <Contact />
+            },
+            {
+                path: 'about',
+                element: <About />
             },
             {
                 element: <ProtectedRouter />,

@@ -475,5 +475,36 @@
             "passwordQuestion": "How can I reset my password?",
             "passwordAnswer": "Select Forgot Password on the login page and follow the verification steps to reset your password."
         }
+    },
+    "about": {
+        "title": "About",
+        "hero": {
+            "subtitle": "DISCOVER KASHOP",
+            "heading": "Thoughtfully Selected.",
+            "highlight": "Simply Shopped.",
+            "description": "Kashop brings a variety of products together in one place, making it easy to discover, explore, and shop for your everyday needs.",
+            "exploreShop": "Explore Our Shop",
+            "tagline": "YOUR EVERYDAY SHOPPING DESTINATION"
+        },
+        "values": {
+            "subtitle": "THE KASHOP EXPERIENCE",
+            "heading": "What Makes Us Different",
+            "collections": "Diverse Collections",
+            "collectionsDescription": "Explore a variety of products across different categories, all in one place.",
+            "shopping": "Easy Shopping",
+            "shoppingDescription": "Find what you need with simple search, filtering, and sorting options.",
+            "personalization": "Designed for You",
+            "personalizationDescription": "Enjoy shopping in your preferred language with light and dark mode options."
+        },
+        "steps": {
+            "subtitle": "SIMPLE FROM START TO FINISH",
+            "heading": "How Kashop Works",
+            "discover": "Discover",
+            "discoverDescription": "Browse our products and explore different categories to find what suits your needs.",
+            "select": "Select",
+            "selectDescription": "Choose your favorite products, add them to your cart, and review your selections.",
+            "checkout": "Checkout",
+            "checkoutDescription": "Complete your order and choose between cash on delivery and card payment."
+        }
     }
 }
