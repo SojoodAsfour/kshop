@@ -10,6 +10,7 @@ import TopRatedSection from '../../components/Home/TopRatedSection';
 import { useTranslation } from 'react-i18next';
 import { useHome } from '../../hooks/useHome';
 import { Box, CircularProgress } from '@mui/material';
+import CategorySections from '../../components/Home/CategorySections';
 
 export default function Home() {
   const token = useAuthStore((state) => state.token);
@@ -39,10 +40,12 @@ export default function Home() {
       }
       <HeroSection banners={data.banners} />
       <Categories title={t('home.shopByCategory')} showViewAll limit={4} categories={data.categories} />
-      <Products title={t('home.curatedEssentials')} limit={4} products={data.newArrivals} />
+      <Products title={t('home.curatedEssentials')} limit={4} products={data.newArrivals} subtitle={t('products.selectedWorks')} description={t('products.description')} />
+      <Products title={t('home.deals.title')} limit={4} products={data.deals} subtitle={t('home.deals.subtitle')} description={t('home.deals.description')} />
       <FormTactileSection products={data.bestSellers} />
+      <CategorySections categories={data.categorySections} />
       <ManifestoSection />
-      <TopRatedSection products={data.topRated}/>
+      <TopRatedSection products={data.topRated} />
     </>
   )
 }

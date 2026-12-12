@@ -37,7 +37,12 @@
         "loadingProducts": "Loading products...",
         "noProducts": "No products available",
         "loginPrompt": "Please login to access more features.",
-        "errorLoadingProducts": "Error loading products"
+        "errorLoadingProducts": "Error loading products",
+        "deals": {
+            "title": "Deals & Offers",
+            "subtitle": "Exclusive Savings",
+            "description": "Discover special offers and enjoy your favorite products at exceptional prices."
+        }
     },
     "hero": {
         "newCollection": "NEW COLLECTION",
@@ -110,7 +115,8 @@
         "rating": "Rating",
         "allRatings": "All Ratings",
         "applyFilters": "Apply Filters",
-        "invalidPriceRange": "Invalid price range"
+        "invalidPriceRange": "Invalid price range",
+        "viewAll": "View All"
     },
     "login": {
         "title": "Sign In",
@@ -506,5 +512,10 @@
             "checkout": "Checkout",
             "checkoutDescription": "Complete your order and choose between cash on delivery and card payment."
         }
+    },
+    "categorySections": {
+        "subtitle": "Explore Our Collections",
+        "title": "Discover by Category",
+        "description": "Explore a selection of products from our diverse collections."
     }
 }
