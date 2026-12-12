@@ -6,13 +6,13 @@ import ProductCard from '../ui/ProductCard';
 import PageContainer from '../ui/PageContainer';
 import { useTranslation } from 'react-i18next';
 
-export default function Product({ title = 'Products', limit }) {
+export default function Product({ title = 'Products', limit, products }) {
 
-    const { data, isPending, isError } = useProducts();
+    const { data, isPending, isError } = useProducts(undefined, !products);
     const { t } = useTranslation();
-    const visibleProducts = limit ? data?.slice(0, limit) : data;
+    const visibleProducts = products ? products.slice(0, limit) : limit ? data?.slice(0, limit) : data;
 
-    if (isPending) {
+    if (!products && isPending) {
         return (
             <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                 <CircularProgress />
@@ -20,7 +20,7 @@ export default function Product({ title = 'Products', limit }) {
         )
     }
 
-    if (isError) {
+    if (!products && isError) {
         return (
             <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                 <Alert severity="error">{t('products.errorFetching')}</Alert>
@@ -40,12 +40,7 @@ export default function Product({ title = 'Products', limit }) {
                     {t('products.description')}
                 </Typography>}
 
-                <Box sx={{  display: 'grid', gap: 2, gridTemplateColumns: {
-                        xs: "repeat(1, 1fr)",
-                        sm: "repeat(2, 1fr)",
-                        md: "repeat(4, 1fr)",
-                    }
-                }}>
+                <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: "repeat(1, 1fr)", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)", } }}>
                     {visibleProducts?.map((product) => (
                         <ProductCard key={product.id} product={product} />
                     ))}

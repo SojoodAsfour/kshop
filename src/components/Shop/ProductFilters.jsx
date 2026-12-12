@@ -6,11 +6,18 @@ import { Button, Divider, Radio, RadioGroup, FormControlLabel, TextField, Rating
 import CustomButton from '../ui/CustomButton';
 import { useTranslation } from 'react-i18next';
 import TuneIcon from '@mui/icons-material/Tune';
+import { useState } from 'react';
+import { Collapse, ButtonBase } from '@mui/material';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 export default function ProductFilters({ filters, onFilterChange, onApplyFilters, onClearFilters }) {
 
     const { data, isPending, isError } = useCategories();
     const { t } = useTranslation();
+
+    const [openCategories, setOpenCategories] = useState(false);
+    const [openPrice, setOpenPrice] = useState(false);
+    const [openRating, setOpenRating] = useState(false);
 
     const isInvalidPrice = (filters.minPrice !== '' && Number(filters.minPrice) < 0) ||
         (filters.maxPrice !== '' && Number(filters.maxPrice) < 0) ||
@@ -52,84 +59,121 @@ export default function ProductFilters({ filters, onFilterChange, onApplyFilters
             </Box>
             <Divider />
             <Box>
-                <Typography variant='subtitle1' sx={{ fontWeight: 600, mb: 1 }}>
-                    {t('categories.title')}
-                </Typography>
+                <ButtonBase onClick={() => setOpenCategories(!openCategories)} aria-expanded={openCategories}
+                    sx={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 
-                <RadioGroup value={filters.categoryId}
-                    onChange={(e) => onFilterChange('categoryId', e.target.value)}>
+                    <Typography variant='subtitle1' sx={{ fontWeight: 600 }}>
+                        {t('categories.title')}
+                    </Typography>
 
-                    <FormControlLabel value='' control={<Radio size='small' />}
-                        label={t('products.allCategories')}
-                    />
+                    <ExpandMoreIcon sx={{
+                        color: 'text.secondary',
+                        transform: openCategories ? 'rotate(180deg)' : 'rotate(0deg)',
+                        transition: 'transform 0.3s'
+                    }} />
+                </ButtonBase>
 
-                    {data?.map((category) => (
-                        <FormControlLabel key={category.id} value={String(category.id)}
-                            control={<Radio size='small' />}
-                            label={category.name}
+                <Collapse in={openCategories}>
+                    <RadioGroup value={filters.categoryId}
+                        onChange={(e) => onFilterChange('categoryId', e.target.value)} sx={{ mt: 1 }}>
+
+                        <FormControlLabel value='' control={<Radio size='small' />}
+                            label={t('products.allCategories')}
                         />
-                    ))}
 
-                </RadioGroup>
+                        {data?.map((category) => (
+                            <FormControlLabel key={category.id} value={String(category.id)}
+                                control={<Radio size='small' />}
+                                label={category.name}
+                            />
+                        ))}
+
+                    </RadioGroup>
+                </Collapse>
             </Box>
             <Divider />
             <Box>
-                <Typography variant='subtitle1' sx={{ fontWeight: 600, mb: 2 }}>
-                    {t('products.priceRange')}
-                </Typography>
+                <ButtonBase onClick={() => setOpenPrice(!openPrice)} aria-expanded={openPrice}
+                    sx={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 
-                <Box sx={{ display: 'flex', gap: 1 }}>
+                    <Typography variant='subtitle1' sx={{ fontWeight: 600 }}>
+                        {t('products.priceRange')}
+                    </Typography>
 
-                    <TextField
-                        fullWidth
-                        size='small'
-                        type='number'
-                        label={t('products.minPrice')}
-                        value={filters.minPrice}
-                        onChange={(e) => onFilterChange('minPrice', e.target.value)}
-                        error={isInvalidPrice}
-                        slotProps={{ htmlInput: { min: 0 } }}
-                    />
+                    <ExpandMoreIcon sx={{
+                        color: 'text.secondary',
+                        transform: openPrice ? 'rotate(180deg)' : 'rotate(0deg)',
+                        transition: 'transform 0.3s'
+                    }} />
+                </ButtonBase>
 
-                    <TextField
-                        fullWidth
-                        size='small'
-                        type='number'
-                        label={t('products.maxPrice')}
-                        value={filters.maxPrice}
-                        onChange={(e) => onFilterChange('maxPrice', e.target.value)}
-                        error={isInvalidPrice}
-                        slotProps={{ htmlInput: { min: 0 } }}
-                    />
+                <Collapse in={openPrice || isInvalidPrice}>
+                    <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
 
-                </Box>
+                        <TextField
+                            fullWidth
+                            size='small'
+                            type='number'
+                            label={t('products.minPrice')}
+                            value={filters.minPrice}
+                            onChange={(e) => onFilterChange('minPrice', e.target.value)}
+                            error={isInvalidPrice}
+                            slotProps={{ htmlInput: { min: 0 } }}
+                        />
 
-                {isInvalidPrice && <Typography variant='caption' color='error' sx={{ display: 'block', mt: 1 }}>
-                    {t('products.invalidPriceRange')}
-                </Typography>}
+                        <TextField
+                            fullWidth
+                            size='small'
+                            type='number'
+                            label={t('products.maxPrice')}
+                            value={filters.maxPrice}
+                            onChange={(e) => onFilterChange('maxPrice', e.target.value)}
+                            error={isInvalidPrice}
+                            slotProps={{ htmlInput: { min: 0 } }}
+                        />
+
+                    </Box>
+
+                    {isInvalidPrice && <Typography variant='caption' color='error' sx={{ display: 'block', mt: 1 }}>
+                        {t('products.invalidPriceRange')}
+                    </Typography>}
+                </Collapse>
             </Box>
 
             <Divider />
 
             <Box>
-                <Typography variant='subtitle1' sx={{ fontWeight: 600, mb: 1 }}>
-                    {t('products.rating')}
-                </Typography>
-                <RadioGroup value={filters.rate}
-                    onChange={(e) => onFilterChange('rate', e.target.value)}>
+                <ButtonBase onClick={() => setOpenRating(!openRating)} aria-expanded={openRating}
+                    sx={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 
-                    <FormControlLabel value='' control={<Radio size='small' />}
-                        label={t('products.allRatings')}
-                    />
+                    <Typography variant='subtitle1' sx={{ fontWeight: 600 }}>
+                        {t('products.rating')}
+                    </Typography>
 
-                    {[5, 4, 3, 2, 1].map((rate) => (
-                        <FormControlLabel key={rate} value={String(rate)}
-                            control={<Radio size='small' />}
-                            label={<Rating value={rate} readOnly size='small' sx={{ color: 'primary.main' }} />}
+                    <ExpandMoreIcon sx={{
+                        color: 'text.secondary',
+                        transform: openRating ? 'rotate(180deg)' : 'rotate(0deg)',
+                        transition: 'transform 0.3s'
+                    }} />
+                </ButtonBase>
+
+                <Collapse in={openRating}>
+                    <RadioGroup value={filters.rate}
+                        onChange={(e) => onFilterChange('rate', e.target.value)} sx={{ mt: 1 }}>
+
+                        <FormControlLabel value='' control={<Radio size='small' />}
+                            label={t('products.allRatings')}
                         />
-                    ))}
 
-                </RadioGroup>
+                        {[5, 4, 3, 2, 1].map((rate) => (
+                            <FormControlLabel key={rate} value={String(rate)}
+                                control={<Radio size='small' />}
+                                label={<Rating value={rate} readOnly size='small' sx={{ color: 'primary.main' }} />}
+                            />
+                        ))}
+
+                    </RadioGroup>
+                </Collapse>
             </Box>
             <CustomButton onClick={onApplyFilters} disabled={isInvalidPrice}>
                 {t('products.applyFilters')}

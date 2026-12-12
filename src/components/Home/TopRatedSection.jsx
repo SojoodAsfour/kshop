@@ -1,23 +1,16 @@
 import React, { useState } from 'react'
 import { Box, Typography, Button } from '@mui/material';
-import { useProducts } from '../../hooks/UseProducts';
 import ProductCard from '../ui/ProductCard';
 import PageContainer from '../ui/PageContainer';
 import { useTranslation } from 'react-i18next';
 
 
-export default function TopRatedSection() {
+export default function TopRatedSection({ products }) {
     const { t } = useTranslation();
-    const { data, isPending, isError } = useProducts();
     const [fiveStarsOnly, setFiveStarsOnly] = useState(false);
-
-    const topRatedProducts = data?.filter((product) => product.rate >= (fiveStarsOnly ? 5 : 4)).slice(0, 4) || [];
-    if (isPending) {
-        return <Typography>{t('topRated.loadingProducts')}</Typography>
-    }
-
-    if (isError) {
-        return <Typography color='error'>{t('topRated.errorLoadingProducts')}</Typography>
+    const topRatedProducts = products?.filter((product) => product.rate >= (fiveStarsOnly ? 5 : 4)).slice(0, 4) || [];
+    if (!products?.length) {
+        return null;
     }
 
     return (
@@ -39,39 +32,20 @@ export default function TopRatedSection() {
                     </Box>
 
                     <Box sx={{ display: 'flex', gap: 1 }}>
-                        <Button variant={fiveStarsOnly ? 'text' : 'contained'}
-                            onClick={() => setFiveStarsOnly(false)}
-                            sx={{
-                                borderRadius: 5,
-                                fontSize: '0.7rem', bgcolor: fiveStarsOnly ? 'secondary.main' : 'primary.main',
-                                color: fiveStarsOnly ? 'text.primary' : 'primary.contrastText'
-                            }}>
+                        <Button variant={fiveStarsOnly ? 'text' : 'contained'} onClick={() => setFiveStarsOnly(false)}
+                            sx={{ borderRadius: 5, fontSize: '0.7rem', bgcolor: fiveStarsOnly ? 'secondary.main' : 'primary.main', color: fiveStarsOnly ? 'text.primary' : 'primary.contrastText' }}>
                             {t('topRated.allFourStars')}
                         </Button>
 
-                        <Button variant={fiveStarsOnly ? 'contained' : 'text'}
-                            onClick={() => setFiveStarsOnly(true)}
-                            sx={{
-                                borderRadius: 5,
-                                fontSize: '0.7rem',
-                                bgcolor: fiveStarsOnly ? 'primary.main' : 'secondary.main',
-                                color: fiveStarsOnly ? 'primary.contrastText' : 'text.primary'
-                            }}>
+                        <Button variant={fiveStarsOnly ? 'contained' : 'text'} onClick={() => setFiveStarsOnly(true)}
+                            sx={{ borderRadius: 5, fontSize: '0.7rem', bgcolor: fiveStarsOnly ? 'primary.main' : 'secondary.main', color: fiveStarsOnly ? 'primary.contrastText' : 'text.primary' }}>
                             {t('topRated.fiveStarsOnly')}
                         </Button>
                     </Box>
                 </Box>
 
                 {topRatedProducts.length > 0 ? (
-                    <Box sx={{
-                        display: 'grid',
-                        gridTemplateColumns: {
-                            xs: '1fr',
-                            sm: 'repeat(2, 1fr)',
-                            md: 'repeat(4, 1fr)'
-                        },
-                        gap: 2
-                    }}>
+                    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' }, gap: 2 }}>
                         {topRatedProducts.map((product) => (
                             <ProductCard key={product.id} product={product} />
                         ))}

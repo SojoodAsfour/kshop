@@ -34,7 +34,7 @@ export default function Shop() {
     const [sort, setSort] = useState('default');
     const [filters, setFilters] = useState({ ...initialFilters, categoryId });
     const [appliedFilters, setAppliedFilters] = useState({ ...initialFilters, categoryId });
-    const productsPerPage = 3;
+    const productsPerPage =6;
 
     useEffect(() => {
         setFilters((prev) => ({

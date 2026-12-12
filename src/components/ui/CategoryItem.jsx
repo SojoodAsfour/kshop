@@ -13,6 +13,7 @@ export default function CategoryItem({ category, index }) {
 
         <Card sx={{
             bgcolor: 'secondary.main', boxShadow: 'none', borderRadius: 2, position: 'relative', overflow: 'hidden',
+            height: '100%',
             '&::after': {
                 content: '""',
                 position: 'absolute',
@@ -27,7 +28,7 @@ export default function CategoryItem({ category, index }) {
         }}>
 
             <CardActionArea component={Link} to={`/shop?categoryId=${category.id}`} sx={{ height: '100%' }}>
-                <CardContent sx={{ minHeight: 210, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <CardContent sx={{ minHeight: 210, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 2 }}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <Typography variant="caption" color="text.secondary">
                             {String(index + 1).padStart(2, '0')}
@@ -37,6 +38,11 @@ export default function CategoryItem({ category, index }) {
                             <CategoryOutlinedIcon sx={{ color: 'primary.main', fontSize: 18 }} />
                         </Box>
                     </Box>
+
+                    <Box component="img" src={category.image} alt={category.name} sx={{
+                        width: '100%',
+                        aspectRatio: '4 / 3', objectFit: 'contain', borderRadius: 2, bgcolor: 'background.paper', display: 'block'
+                    }} />
 
                     <Box>
                         <Chip label={category.name} sx={{ bgcolor: 'transparent', justifyContent: 'flex-start', height: 'auto', maxWidth: '100%', '& .MuiChip-label': { whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'start' } }} />
