@@ -9,7 +9,6 @@ import { CircularProgress } from '@mui/material';
 export default function CheckoutSummary({ items, products, total, paymentMethod, onCheckout, isPending }) {
 
     const { t, i18n } = useTranslation();
-
     return (
         <Paper sx={{
             p: { xs: 1.5, sm: 2, md: 3 }, bgcolor: 'background.paper',
@@ -30,6 +29,8 @@ export default function CheckoutSummary({ items, products, total, paymentMethod,
 
                 {items.map((item) => {
                     const image = products?.find((product) => product.id === item.productId)?.image;
+                    const originalTotal = item.price * item.count;
+                    const hasDiscount = item.totalPrice < originalTotal;
 
                     return (
                         <Box key={item.productId} sx={{
@@ -53,9 +54,17 @@ export default function CheckoutSummary({ items, products, total, paymentMethod,
                                 </Typography>
                             </Box>
 
-                            <Typography sx={{ fontSize: { xs: '0.85rem', md: '1rem' }, fontWeight: 600, flexShrink: 0 }}>
-                                ${item.totalPrice}
-                            </Typography>
+                            <Box sx={{ textAlign: 'end', flexShrink: 0 }}>
+                                {hasDiscount && (
+                                    <Typography variant='caption' color='text.secondary' sx={{ display: 'block', textDecoration: 'line-through' }}>
+                                        ${originalTotal.toFixed(2)}
+                                    </Typography>
+                                )}
+
+                                <Typography color={hasDiscount ? 'primary.main' : 'text.primary'} sx={{ fontSize: { xs: '0.85rem', md: '1rem' }, fontWeight: 600 }}>
+                                    ${item.totalPrice}
+                                </Typography>
+                            </Box>
 
                         </Box>
                     )
@@ -97,8 +106,6 @@ export default function CheckoutSummary({ items, products, total, paymentMethod,
                     </>
                 )}
             </CustomButton>
-
-
         </Paper>
     )
 }

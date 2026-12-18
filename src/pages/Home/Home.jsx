@@ -9,8 +9,9 @@ import ManifestoSection from '../../components/Home/ManifestoSection';
 import TopRatedSection from '../../components/Home/TopRatedSection';
 import { useTranslation } from 'react-i18next';
 import { useHome } from '../../hooks/useHome';
-import { Box, CircularProgress } from '@mui/material';
 import CategorySections from '../../components/Home/CategorySections';
+import LoadingState from '../../components/ui/LoadingState';
+import ErrorState from '../../components/ui/ErrorState';
 
 export default function Home() {
   const token = useAuthStore((state) => state.token);
@@ -18,19 +19,11 @@ export default function Home() {
   const { data, isPending, isError } = useHome();
 
   if (isPending) {
-    return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-        <CircularProgress />
-      </Box>
-    )
+    return <LoadingState minHeight='auto' withContainer={false} />
   }
 
   if (isError) {
-    return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-        <Alert severity="error">{t('home.errorLoadingProducts')}</Alert>
-      </Box>
-    )
+    return <ErrorState message={t('home.errorLoadingProducts')} withContainer={false} py={0} />
   }
 
   return (

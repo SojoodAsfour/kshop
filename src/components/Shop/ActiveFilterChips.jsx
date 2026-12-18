@@ -28,14 +28,12 @@ export default function ActiveFilterChips({ filters, onRemoveFilter, onClearFilt
         {
             name: 'rate',
             value: filters.rate,
-            label: `${t('products.rating')}: ${filters.rate} ★`
+            label: `${t('products.rating')}: ${filters.rate} ★ ${Number(filters.rate) < 5 ? t('products.ratingAndUp') : ''}`.trim()
         }
     ].filter((filter) => filter.value !== '');
-
     if (activeFilters.length === 0) {
         return null;
     }
-
     return (
         <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, mb: 3 }}>
             {activeFilters.map((filter) => (

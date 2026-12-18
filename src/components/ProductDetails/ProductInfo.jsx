@@ -15,6 +15,7 @@ export default function ProductInfo({ product, onAddToCart, isPending }) {
     const [expanded, setExpanded] = useState(false);
     const description = product.description || '';
     const isLongDescription = description.length > 250;
+    const hasDiscount = product.discount > 0 && product.finalPrice != null;
 
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
@@ -28,7 +29,6 @@ export default function ProductInfo({ product, onAddToCart, isPending }) {
             <Typography variant='h4' component='h1' sx={{ fontWeight: 600 }}>
                 {product.name}
             </Typography>
-
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
                 <Rating value={product.rate || 0} precision={0.5} readOnly
                     sx={{ color: 'primary.main' }}
@@ -40,15 +40,20 @@ export default function ProductInfo({ product, onAddToCart, isPending }) {
                     ({product.reviews?.length || 0} {t('products.reviews')})
                 </Typography>
             </Box>
-
-            <Box sx={{ bgcolor: 'background.soft', p: 2, borderRadius: 2 }}>
+            <Box sx={{ bgcolor: 'background.soft', p: 2, borderRadius: 2, display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
                 <Typography variant='h4' color='primary.main' sx={{ fontWeight: 600 }}>
-                    ${product.price.toFixed(2)}
+                    ${(hasDiscount ? product.finalPrice : product.price).toFixed(2)}
                 </Typography>
+                {hasDiscount && (
+                    <>
+                        <Typography variant='body1' color='text.secondary' sx={{ textDecoration: 'line-through' }}>
+                            ${product.price.toFixed(2)}
+                        </Typography>
+                        <Chip label={`-${product.discount}%`} color='primary' size='small' />
+                    </>
+                )}
             </Box>
-
             <Divider />
-
             <Box>
                 <Typography variant='body2' color='text.secondary' sx={{ lineHeight: 1.8, overflowWrap: 'anywhere' }}>
                     {expanded || !isLongDescription ? description : `${description.slice(0, 250)}...`}

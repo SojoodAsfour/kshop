@@ -1,4 +1,3 @@
-
 import { Box, IconButton, Typography } from '@mui/material';
 import Paper from '@mui/material/Paper';
 import useUpdateCartItem from '../../hooks/useUpdateCartItem';
@@ -15,6 +14,9 @@ export default function CartItem({ item, image }) {
   const { t } = useTranslation();
   const { mutate: updateCartItem, isPending } = useUpdateCartItem();
   const { mutate: removeItemCart, isPending: isRemovePending } = useRemoveItemCart();
+  const finalPrice = item.count > 0 ? item.totalPrice / item.count : item.price;
+  const hasDiscount = finalPrice < item.price;
+
   const handleIncrease = () => {
     updateCartItem({ productId: item.productId, count: item.count + 1 });
   };
@@ -60,9 +62,21 @@ export default function CartItem({ item, image }) {
             {item.productName}
           </Typography>
 
-          <Typography variant='body2' color='text.secondary' sx={{ fontSize: '0.8rem' }}>
-            {t('cart.single')}: ${item.price}
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
+            <Typography variant='body2' color='text.secondary' sx={{ fontSize: '0.8rem' }}>
+              {t('cart.single')}:
+            </Typography>
+
+            <Typography variant='body2' color={hasDiscount ? 'primary.main' : 'text.secondary'} sx={{ fontSize: '0.8rem', fontWeight: hasDiscount ? 600 : 400 }}>
+              ${finalPrice.toFixed(2)}
+            </Typography>
+
+            {hasDiscount && (
+              <Typography variant='body2' color='text.secondary' sx={{ fontSize: '0.8rem', textDecoration: 'line-through' }}>
+                ${item.price.toFixed(2)}
+              </Typography>
+            )}
+          </Box>
         </Box>
       </Box>
 

@@ -3,12 +3,12 @@ import { Box } from '@mui/system';
 import { Outlet } from 'react-router-dom';
 import PageContainer from '../../components/ui/PageContainer';
 import useProfile from '../../hooks/useProfile';
-import { CircularProgress } from '@mui/material';
-import { Alert } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import ProfileHeader from '../../components/Profile/ProfileHeader';
 import ProfileUserCard from '../../components/Profile/ProfileUserCard';
 import ProfileSidebar from '../../components/Profile/ProfileSidebar';
+import LoadingState from '../../components/ui/LoadingState';
+import ErrorState from '../../components/ui/ErrorState';
 
 export default function ProfileLayout() {
 
@@ -16,23 +16,11 @@ export default function ProfileLayout() {
     const { data, isPending, isError } = useProfile();
 
     if (isPending) {
-        return (
-            <PageContainer>
-                <Box sx={{ minHeight: '50vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                    <CircularProgress />
-                </Box>
-            </PageContainer>
-        )
+        return <LoadingState />
     }
 
     if (isError) {
-        return (
-            <PageContainer>
-                <Box sx={{ py: 5 }}>
-                    <Alert severity="error">{t('profile.fetchError')}</Alert>
-                </Box>
-            </PageContainer>
-        )
+        return <ErrorState message={t('profile.fetchError')} />
     }
 
     return (

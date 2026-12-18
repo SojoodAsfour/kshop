@@ -76,6 +76,7 @@
         "noProductsFound": "No products found with this rating."
     },
     "products": {
+        "ratingAndUp": "& Up",  
         "title": "Products",
         "loadError": "Failed to load products. Please try again later.",
         "addToCart": "Add to Cart",

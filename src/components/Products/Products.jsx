@@ -1,11 +1,13 @@
 import React from 'react'
 import Box from '@mui/material/Box';
-import { Alert, CircularProgress, Typography, Button } from '@mui/material';
+import { Typography, Button } from '@mui/material';
 import { useProducts } from '../../hooks/UseProducts';
 import ProductCard from '../ui/ProductCard';
 import PageContainer from '../ui/PageContainer';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import LoadingState from '../ui/LoadingState';
+import ErrorState from '../ui/ErrorState';
 
 export default function Product({ title = 'Products', limit, products, subtitle, description, viewAllLink }) {
 
@@ -14,19 +16,11 @@ export default function Product({ title = 'Products', limit, products, subtitle,
     const visibleProducts = products ? products.slice(0, limit) : limit ? data?.slice(0, limit) : data;
 
     if (!products && isPending) {
-        return (
-            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                <CircularProgress />
-            </Box>
-        )
+        return <LoadingState minHeight='auto' withContainer={false} />
     }
 
     if (!products && isError) {
-        return (
-            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                <Alert severity="error">{t('products.errorFetching')}</Alert>
-            </Box>
-        )
+        return <ErrorState message={t('products.errorFetching')} withContainer={false} py={0} centered />
     }
 
     if (products && !products.length) {

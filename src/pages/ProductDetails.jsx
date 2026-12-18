@@ -1,7 +1,7 @@
 import React from 'react'
 import { useParams } from 'react-router-dom';
 import useProduct from '../hooks/UseProduct';
-import { Box, CircularProgress, Alert } from '@mui/material';
+import { Box } from '@mui/material';
 import useAddToCard from '../hooks/useAddToCard';
 import { useAuthStore } from '../store/useAuthStore';
 import { useNavigate } from 'react-router-dom';
@@ -15,6 +15,8 @@ import { Link } from 'react-router-dom';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import ProductReviews from '../components/ProductDetails/ProductReviews';
+import LoadingState from '../components/ui/LoadingState';
+import ErrorState from '../components/ui/ErrorState';
 
 export default function ProductDetails() {
     const { t, i18n } = useTranslation();
@@ -25,19 +27,11 @@ export default function ProductDetails() {
     const { data, isPending, isError } = useProduct(id);
 
     if (isPending) {
-        return (
-            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', py: 8 }}>
-                <CircularProgress />
-            </Box>
-        )
+        return <LoadingState minHeight='auto' withContainer={false} py={8} />
     }
 
     if (isError) {
-        return (
-            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', py: 8 }}>
-                <Alert severity="error">{t('products.errorFetching')}</Alert>
-            </Box>
-        )
+        return <ErrorState message={t('products.errorFetching')} withContainer={false} py={8} centered />
     }
 
     const handleAddToCart = () => {
